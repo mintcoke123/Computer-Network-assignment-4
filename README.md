@@ -14,12 +14,6 @@ Download and extract the project, open a terminal in the folder containing `quiz
 python quiz.py
 ```
 
-## Try it
-
-1. Click **Start quiz**. The server sends the question and choices over TCP. The timer in the upper right displays seconds received in UDP datagrams.
-2. Choose **UDP**, the correct answer, within 15 seconds. The client sends the selected answer over TCP and displays the server's result. Choose another option to see the incorrect-answer result.
-3. Click **Try again** and let the timer expire to see **Time expired**.
-
 ## Protocol design
 
 TCP carries newline-delimited JSON for timer-port registration, the question, the answer and the result. UDP carries a single remaining-time value per datagram. Each new value is sufficient to update the display, so missing an update does not require retransmission. The server uses its own monotonic clock to enforce the deadline. The operating system assigns the ports automatically.
